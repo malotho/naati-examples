@@ -1,0 +1,24 @@
+services:
+  alpha:
+    build:
+      context: ./backend
+      args:
+        SITE_NAME: alpha.local
+        SITE_BODY: "hello from TLS backend ALPHA (end-to-end encrypted)"
+
+  beta:
+    build:
+      context: ./backend
+      args:
+        SITE_NAME: beta.local
+        SITE_BODY: "hello from TLS backend BETA (end-to-end encrypted)"
+
+  sni-router:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - alpha
+      - beta
+    ports:
+      - "8443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro

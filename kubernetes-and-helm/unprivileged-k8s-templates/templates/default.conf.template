@@ -1,0 +1,21 @@
+server {
+    listen 8080;
+    server_name localhost;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location = /healthz {
+        default_type text/plain;
+        return 200 "ok (${APP_ENV})\n";
+    }
+
+    location = /api/greeting {
+        default_type application/json;
+        return 200 '{"env":"${APP_ENV}","message":"${APP_GREETING}"}\n';
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+}

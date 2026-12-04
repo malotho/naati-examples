@@ -1,0 +1,69 @@
+limit_req_zone $binary_remote_addr zone=qdrant_rl:10m rate=20r/s;
+
+# Allow large batch vector upserts for RAG indexing across both REST and gRPC
+client_max_body_size 100m;
+
+upstream qdrant_http {
+    server qdrant:6333;
+    keepalive 32;
+}
+
+upstream qdrant_grpc {
+    server qdrant:6334;
+    keepalive 32;
+}
+
+# REST API proxy (:80 -> qdrant:6333)
+server {
+    listen 80;
+    server_name localhost;
+
+    default_type application/json;
+
+    # Public liveness check for load balancers / Kubernetes probes
+    location = /healthz {
+        proxy_pass http://qdrant_http/healthz;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+    }
+
+    location / {
+        # Exact case-sensitive API-key check (avoid raw ", \, or $ in envsubst keys)
+        if ($http_api_key != "${QDRANT_API_KEY}") {
+            return 401 '{"status":{"error":"Invalid or missing api-key header"}}\n';
+        }
+
+        limit_req zone=qdrant_rl burst=40 nodelay;
+        limit_req_status 429;
+
+        proxy_pass http://qdrant_http;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_read_timeout 120s;
+    }
+}
+
+# High-throughput gRPC proxy (:6334 -> qdrant:6334) over HTTP/2
+server {
+    listen 6334;
+    http2 on;
+    server_name localhost;
+
+    location / {
+        if ($http_api_key != "${QDRANT_API_KEY}") {
+            return 401;
+        }
+
+        limit_req zone=qdrant_rl burst=40 nodelay;
+        limit_req_status 429;
+
+        grpc_pass grpc://qdrant_grpc;
+        grpc_read_timeout 120s;
+        grpc_send_timeout 120s;
+    }
+}

@@ -1,0 +1,52 @@
+replicaCount: 3
+
+image:
+  registry: ghcr.io
+  repository: malotho/naati
+  tag: "0.1.9-unprivileged"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 32Mi
+  limits:
+    cpu: "2"
+    memory: 256Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+podDisruptionBudget:
+  enabled: true
+  minAvailable: 1
+
+serverBlock: |
+  server {
+      listen 8080;
+      server_name _;
+
+      root /usr/share/nginx/html;
+      index index.html;
+
+      brotli_static on;
+      gzip on;
+      gzip_types text/plain text/css application/json application/javascript image/svg+xml;
+
+      location = /healthz {
+          default_type text/plain;
+          return 200 "ok\n";
+      }
+
+      location / {
+          try_files $uri $uri/ =404;
+      }
+  }

@@ -1,0 +1,16 @@
+services:
+  origin:
+    build:
+      context: .
+      dockerfile: origin/Dockerfile
+
+  edge:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - origin
+    ports:
+      - "8080:80"
+    volumes:
+      - ./edge/default.conf:/etc/nginx/conf.d/default.conf:ro
+    tmpfs:
+      - /var/cache/nginx/hls_cache:uid=101,gid=101

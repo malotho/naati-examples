@@ -1,0 +1,19 @@
+# Example values override for migrating a custom NGINX Helm chart
+# (which mounts /etc/nginx/conf.d and /tmp emptyDir volumes) to naati:
+#   helm upgrade --install my-web ./my-nginx-chart -f values-override-example.yaml
+image:
+  registry: ghcr.io
+  repository: malotho/naati
+  tag: "0.1.9-unprivileged"
+service:
+  targetPort: 8080
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  runAsGroup: 101
+  fsGroup: 101
+containerSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]

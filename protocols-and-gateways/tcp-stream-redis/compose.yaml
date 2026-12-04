@@ -1,0 +1,14 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+
+  stream-proxy:
+    image: ghcr.io/malotho/naati:0.1.9
+    restart: unless-stopped
+    depends_on:
+      - redis
+    ports:
+      - "6380:6380"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro

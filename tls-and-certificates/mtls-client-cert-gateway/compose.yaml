@@ -1,0 +1,13 @@
+services:
+  backend:
+    image: node:22-alpine
+    command: ["node", "/app/server.js"]
+    volumes:
+      - ./backend/server.js:/app/server.js:ro
+
+  gateway:
+    build: .
+    depends_on:
+      - backend
+    ports:
+      - "8443:443"

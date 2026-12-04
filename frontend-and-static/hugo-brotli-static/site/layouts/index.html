@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Site.Title }}</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>{{ .Site.Title }}</h1>
+    <p>This Hugo static site was precompressed into <code>.br</code> (Brotli) and <code>.gz</code> (Gzip) at build time and is served with <strong>naati's built-in <code>brotli_static</code></strong> — zero runtime compression CPU and no third-party <code>ngx_brotli</code> module.</p>
+    <ul>
+      <li><code>Accept-Encoding: br</code> → serves precompressed <code>.br</code> with <code>Content-Encoding: br</code></li>
+      <li><code>Accept-Encoding: gzip</code> → falls back to precompressed <code>.gz</code> with <code>Content-Encoding: gzip</code></li>
+      <li><code>open_file_cache</code> caches hot static metadata per worker</li>
+    </ul>
+  </main>
+</body>
+</html>

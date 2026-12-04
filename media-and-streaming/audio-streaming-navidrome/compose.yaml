@@ -1,0 +1,22 @@
+services:
+  navidrome:
+    image: deluan/navidrome:latest
+    environment:
+      ND_LOGLEVEL: info
+      ND_SESSIONTIMEOUT: 24h
+    volumes:
+      - navidrome_data:/data
+      - navidrome_music:/music:ro
+
+  proxy:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - navidrome
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  navidrome_data:
+  navidrome_music:

@@ -1,0 +1,9 @@
+apiVersion: v2
+name: naati-edge
+description: Drop-in NGINX-compatible Helm chart powered by naati (unprivileged UID 101)
+type: application
+version: 0.1.0
+appVersion: "0.1.9"
+home: https://malotho.github.io/naati/
+sources:
+  - https://github.com/malotho/naati

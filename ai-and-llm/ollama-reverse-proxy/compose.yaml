@@ -1,0 +1,19 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+
+  proxy:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - ollama
+    ports:
+      - "11434:80"
+    environment:
+      OLLAMA_API_KEY: ${OLLAMA_API_KEY:-demo-ollama-secret} # override in production
+    volumes:
+      - ./nginx/templates:/etc/nginx/templates:ro
+
+volumes:
+  ollama_models:

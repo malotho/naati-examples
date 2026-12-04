@@ -1,0 +1,15 @@
+services:
+  streamer:
+    image: node:22-alpine
+    command: ["node", "/app/sse.js"]
+    volumes:
+      - ./backend/sse.js:/app/sse.js:ro
+
+  gateway:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - streamer
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro

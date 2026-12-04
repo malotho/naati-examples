@@ -1,0 +1,43 @@
+services:
+  users-svc:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text={\"service\":\"users-v1\"}"]
+
+  orders-v1:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text={\"service\":\"orders-v1\"}"]
+
+  orders-canary:
+    image: hashicorp/http-echo:1.0
+    command: ["-listen=:5678", "-text={\"service\":\"orders-v2-canary\"}"]
+
+  shadow-svc:
+    image: node:22-alpine
+    command:
+      - node
+      - -e
+      - |
+        const http = require('http');
+        let mirrored = 0;
+        http.createServer((req, res) => {
+          if (req.url === '/_shadow_stats') {
+            res.writeHead(200, {'Content-Type': 'application/json'});
+            res.end(JSON.stringify({mirroredRequests: mirrored}) + '\n');
+            return;
+          }
+          mirrored++;
+          res.writeHead(204);
+          res.end();
+        }).listen(5679);
+
+  gateway:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - users-svc
+      - orders-v1
+      - orders-canary
+      - shadow-svc
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro

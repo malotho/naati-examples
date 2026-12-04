@@ -1,0 +1,6 @@
+services:
+  edge:
+    build: .
+    ports:
+      - "8443:443/tcp"
+      - "8443:443/udp"

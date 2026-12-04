@@ -1,0 +1,22 @@
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    restart: unless-stopped
+    environment:
+      DOMAIN: http://localhost:8080
+      WEBSOCKET_ENABLED: "true"
+    volumes:
+      - vw-data:/data
+
+  proxy:
+    image: ghcr.io/malotho/naati:0.1.9
+    restart: unless-stopped
+    depends_on:
+      - vaultwarden
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  vw-data:

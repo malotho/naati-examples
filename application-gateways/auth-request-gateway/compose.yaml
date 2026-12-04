@@ -1,0 +1,22 @@
+services:
+  auth:
+    image: node:22-alpine
+    command: ["node", "/app/auth.js"]
+    volumes:
+      - ./auth/auth.js:/app/auth.js:ro
+
+  backend:
+    image: node:22-alpine
+    command: ["node", "/app/backend.js"]
+    volumes:
+      - ./backend/backend.js:/app/backend.js:ro
+
+  gateway:
+    image: ghcr.io/malotho/naati:0.1.9
+    depends_on:
+      - auth
+      - backend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro

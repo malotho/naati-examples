@@ -13,7 +13,7 @@ In [`compose.yaml`](compose.yaml):
      depends_on:
        - wordpress
 -    image: nginx:1.21-alpine
-+    image: ghcr.io/malotho/naati:0.1.9
++    image: ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Quickstart

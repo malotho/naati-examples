@@ -1,6 +1,6 @@
 # Kubernetes Hardened Deployment (`readOnlyRootFilesystem` + UID `101`, No Docker Compose)
 
-Native Kubernetes manifests migrating an `nginxinc/nginx-unprivileged` Deployment to **`ghcr.io/malotho/naati:0.1.9-unprivileged`** with `runAsNonRoot: true`, `readOnlyRootFilesystem: true`, `seccompProfile: RuntimeDefault`, `capabilities.drop: ["ALL"]`, `ConfigMap` mounting, `/healthz` probes, and graceful `SIGQUIT` draining (`preStop: ["/usr/sbin/nginx", "-s", "quit"]`).
+Native Kubernetes manifests migrating an `nginxinc/nginx-unprivileged` Deployment to **`ghcr.io/malotho/naati:0.1.11-unprivileged`** with `runAsNonRoot: true`, `readOnlyRootFilesystem: true`, `seccompProfile: RuntimeDefault`, `capabilities.drop: ["ALL"]`, `ConfigMap` mounting, `/healthz` probes, and graceful `SIGQUIT` draining (`preStop: ["/usr/sbin/nginx", "-s", "quit"]`).
 
 ## The 1-Line Migration
 
@@ -10,7 +10,7 @@ In [`deployment.yaml`](deployment.yaml):
        containers:
          - name: naati
 -          image: nginxinc/nginx-unprivileged:1.27-alpine
-+          image: ghcr.io/malotho/naati:0.1.9-unprivileged
++          image: ghcr.io/malotho/naati:0.1.11-unprivileged
 ```
 
 ## Deploy to Kubernetes

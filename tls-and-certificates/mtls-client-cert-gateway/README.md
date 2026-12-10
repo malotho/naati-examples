@@ -8,7 +8,7 @@ In [`Dockerfile`](Dockerfile):
 
 ```diff
 -FROM nginx:1.30-alpine
-+FROM ghcr.io/malotho/naati:0.1.9
++FROM ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Quickstart

@@ -11,7 +11,7 @@ In [`Dockerfile`](Dockerfile):
 ```diff
  # 2. For Nginx setup
 -FROM nginx:alpine
-+FROM ghcr.io/malotho/naati:0.1.9
++FROM ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Quickstart

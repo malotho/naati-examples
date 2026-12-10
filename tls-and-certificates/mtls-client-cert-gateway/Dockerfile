@@ -17,7 +17,7 @@ RUN apk add --no-cache openssl && mkdir -p /certs && \
     openssl x509 -req -in /certs/client.csr -CA /certs/ca.crt -CAkey /certs/ca.key \
       -CAcreateserial -out /certs/client.crt -days 365 -extfile /certs/client-ext.cnf
 
-FROM ghcr.io/malotho/naati:0.1.9
+FROM ghcr.io/malotho/naati:0.1.11
 
 # Note: client.crt and client.key are included solely for the `docker compose cp`
 # local demo workflow; in production only ca.crt, server.crt, and server.key are mounted.

@@ -6,7 +6,7 @@ services:
       - kuma-data:/app/data
 
   proxy:
-    image: ghcr.io/malotho/naati:0.1.9
+    image: ghcr.io/malotho/naati:0.1.11
     restart: unless-stopped
     depends_on:
       - uptime-kuma

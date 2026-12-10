@@ -32,7 +32,7 @@ services:
       - nextcloud-data:/var/www/html
 
   web:
-    image: ghcr.io/malotho/naati:0.1.9
+    image: ghcr.io/malotho/naati:0.1.11
     restart: unless-stopped
     depends_on:
       - app

@@ -1,6 +1,6 @@
 # Kubernetes Helm Chart for naati (Non-Root, HPA, PDB & `values.yaml` Override)
 
-A complete production-ready **Helm v3 chart** (`naati-edge`) deploying **`ghcr.io/malotho/naati:0.1.9-unprivileged`** on Kubernetes / OpenShift with:
+A complete production-ready **Helm v3 chart** (`naati-edge`) deploying **`ghcr.io/malotho/naati:0.1.11-unprivileged`** on Kubernetes / OpenShift with:
 
 - Non-root **UID `101`**, `readOnlyRootFilesystem: true`, `seccompProfile: RuntimeDefault`, `capabilities.drop: ["ALL"]`
 - Configurable `serverBlock` via `ConfigMap` (with built-in `brotli_static` and `/healthz` readiness/liveness probes)
@@ -32,7 +32,7 @@ In any custom NGINX Helm chart's `values.yaml`, swap the image coordinates to na
 -  tag: "1.27-alpine"
 +  registry: ghcr.io
 +  repository: malotho/naati
-+  tag: "0.1.9-unprivileged"
++  tag: "0.1.11-unprivileged"
 ```
 
 See [`values-override-example.yaml`](values-override-example.yaml) for a ready-to-use `values.yaml` override snippet.

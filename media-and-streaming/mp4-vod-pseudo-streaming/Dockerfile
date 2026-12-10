@@ -8,7 +8,7 @@ RUN apk add --no-cache ffmpeg && mkdir -p /out && \
       -movflags +faststart \
       /out/sample.mp4
 
-FROM ghcr.io/malotho/naati:0.1.9
+FROM ghcr.io/malotho/naati:0.1.11
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY html/index.html /usr/share/nginx/html/index.html
 COPY --from=media /out/sample.mp4 /usr/share/nginx/html/videos/sample.mp4

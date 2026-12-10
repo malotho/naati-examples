@@ -11,7 +11,7 @@ This config tunes naati for low-RAM, microSD-backed ARM64 boards:
 ## Native Install on 64-bit Raspberry Pi OS (Debian Bookworm / Trixie)
 
 ```sh
-VER="0.1.9"
+VER="0.1.11"
 curl -fsSLO "https://github.com/malotho/naati/releases/download/v${VER}/naati_${VER}_arm64.deb"
 curl -fsSLO "https://github.com/malotho/naati/releases/download/v${VER}/naati-nginx-compat_${VER}_all.deb"
 

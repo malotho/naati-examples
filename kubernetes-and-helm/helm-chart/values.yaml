@@ -3,7 +3,7 @@ replicaCount: 3
 image:
   registry: ghcr.io
   repository: malotho/naati
-  tag: "0.1.9-unprivileged"
+  tag: "0.1.11-unprivileged"
   pullPolicy: IfNotPresent
 
 service:

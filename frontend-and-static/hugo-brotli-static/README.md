@@ -10,7 +10,7 @@ In [`Dockerfile`](Dockerfile):
 
 ```diff
 -FROM nginx:alpine   # requires custom ngx_brotli build for brotli_static
-+FROM ghcr.io/malotho/naati:0.1.9
++FROM ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Quickstart

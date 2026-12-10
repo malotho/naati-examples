@@ -14,6 +14,6 @@ RUN apk add --no-cache ffmpeg && mkdir -p /out/live /out/vod && \
       -movflags +faststart \
       /out/vod/movie.mp4
 
-FROM ghcr.io/malotho/naati:0.1.9
+FROM ghcr.io/malotho/naati:0.1.11
 COPY origin/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=media /out /usr/share/nginx/html

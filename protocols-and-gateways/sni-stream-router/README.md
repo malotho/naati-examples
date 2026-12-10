@@ -11,7 +11,7 @@ In [`compose.yaml`](compose.yaml):
 ```diff
    sni-router:
 -    image: nginx:alpine
-+    image: ghcr.io/malotho/naati:0.1.9
++    image: ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Quickstart

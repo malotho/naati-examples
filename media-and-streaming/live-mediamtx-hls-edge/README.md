@@ -16,7 +16,7 @@ In [`compose.yaml`](compose.yaml):
 ```diff
    edge:
 -    image: nginx:1.27-alpine
-+    image: ghcr.io/malotho/naati:0.1.9
++    image: ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Run & Publish a Live Test Stream

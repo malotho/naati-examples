@@ -14,7 +14,7 @@ In [`Dockerfile`](Dockerfile):
 
 ```diff
 -FROM nginx:1.27-alpine
-+FROM ghcr.io/malotho/naati:0.1.9
++FROM ghcr.io/malotho/naati:0.1.11
 ```
 
 ## Run

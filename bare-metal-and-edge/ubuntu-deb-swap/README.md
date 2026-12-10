@@ -7,7 +7,7 @@ Migrates an existing Debian 12 / Ubuntu 24.04 bare-metal NGINX server — keepin
 Install the native `naati` binary package plus the `naati-nginx-compat` drop-in shim from [GitHub Releases](https://github.com/malotho/naati/releases) (which replaces distro `nginx` / `nginx-common` while preserving your existing `/etc/nginx/` configs via `noreplace`):
 
 ```sh
-VER="0.1.9"
+VER="0.1.11"
 ARCH="amd64"   # or arm64
 
 curl -fsSLO "https://github.com/malotho/naati/releases/download/v${VER}/naati_${VER}_${ARCH}.deb"

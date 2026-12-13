@@ -4,6 +4,9 @@
 
 All container examples are pinned to **`ghcr.io/malotho/naati:0.1.12`** (and `:0.1.12-unprivileged`) with **zero changes to upstream `nginx.conf` files** and a **single-line image or package swap**.
 
+> [!WARNING]
+> **Experimental software:** `naati` is experimental (`v0.1.x`) and is **not ready for production use yet**. Use these examples for local testing, staging, and evaluation rather than live production traffic.
+
 [naati Repository](https://github.com/malotho/naati) · [Documentation](https://malotho.github.io/naati/) · [Migrating from NGINX](https://malotho.github.io/naati/docs/getting-started/migrating-from-nginx/) · [Releases](https://github.com/malotho/naati/releases)
 
 ## Categories

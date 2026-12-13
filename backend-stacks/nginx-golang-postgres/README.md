@@ -2,7 +2,7 @@
 
 Adapted directly from Docker's official [docker/awesome-compose/nginx-golang-postgres](https://github.com/docker/awesome-compose/tree/master/nginx-golang-postgres) sample (CC0 1.0 Universal).
 
-This example keeps the upstream [`proxy/nginx.conf`](proxy/nginx.conf) **completely unchanged** — reverse-proxying HTTP/1.1 requests to a compiled Go REST API backed by PostgreSQL with Docker Compose secrets and database healthchecks.
+This example keeps the upstream [`proxy/nginx.conf`](proxy/nginx.conf) **completely unchanged**, reverse-proxying HTTP/1.1 requests to a compiled Go REST API backed by PostgreSQL with Docker Compose secrets and database healthchecks.
 
 ## The 1-Line Migration
 
@@ -11,7 +11,7 @@ In [`compose.yaml`](compose.yaml):
 ```diff
    proxy:
 -    image: nginx:alpine
-+    image: ghcr.io/malotho/naati:0.1.11
++    image: ghcr.io/malotho/naati:0.1.12
 ```
 
 ## Quickstart

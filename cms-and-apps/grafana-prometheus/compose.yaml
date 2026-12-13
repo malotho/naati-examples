@@ -22,7 +22,7 @@ services:
       - ./grafana/provisioning/datasources/prometheus.yml:/etc/grafana/provisioning/datasources/prometheus.yml:ro
 
   proxy:
-    image: ghcr.io/malotho/naati:0.1.11
+    image: ghcr.io/malotho/naati:0.1.12
     restart: unless-stopped
     depends_on:
       - grafana

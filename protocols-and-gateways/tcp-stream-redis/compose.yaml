@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
 
   stream-proxy:
-    image: ghcr.io/malotho/naati:0.1.11
+    image: ghcr.io/malotho/naati:0.1.12
     restart: unless-stopped
     depends_on:
       - redis

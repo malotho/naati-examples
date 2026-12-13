@@ -2,7 +2,7 @@
 
 Adapted directly from Docker's official [docker/awesome-compose/nginx-aspnet-mysql](https://github.com/docker/awesome-compose/tree/master/nginx-aspnet-mysql) sample (CC0 1.0 Universal).
 
-This example keeps the upstream [`proxy/conf`](proxy/conf) **completely unchanged** — reverse-proxying HTTP traffic to a compiled ASP.NET Core 10 Kestrel backend connected to MariaDB.
+This example keeps the upstream [`proxy/conf`](proxy/conf) **completely unchanged**, reverse-proxying HTTP traffic to a compiled ASP.NET Core 10 Kestrel backend connected to MariaDB.
 
 ## The 1-Line Migration
 
@@ -10,7 +10,7 @@ In [`proxy/Dockerfile`](proxy/Dockerfile):
 
 ```diff
 -FROM nginx:1.30-alpine
-+FROM ghcr.io/malotho/naati:0.1.11
++FROM ghcr.io/malotho/naati:0.1.12
  COPY conf /etc/nginx/conf.d/default.conf
 ```
 

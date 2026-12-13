@@ -11,7 +11,7 @@ RUN apk add --no-cache brotli gzip && \
     \) -exec sh -c 'brotli -f -k -q 11 "$1" && gzip -f -k -9 "$1"' _ {} \;
 
 # Drop-in swap from nginx (which requires compiling third-party ngx_brotli for brotli_static)
-FROM ghcr.io/malotho/naati:0.1.11
+FROM ghcr.io/malotho/naati:0.1.12
 
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=builder /src/public /usr/share/nginx/html

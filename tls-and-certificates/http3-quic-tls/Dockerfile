@@ -10,7 +10,7 @@ RUN apk add --no-cache openssl brotli && \
 COPY html/index.html /out/html/index.html
 RUN brotli -f -k -q 11 /out/html/index.html
 
-FROM ghcr.io/malotho/naati:0.1.11
+FROM ghcr.io/malotho/naati:0.1.12
 
 COPY --from=certgen /out/certs /etc/nginx/certs
 COPY --from=certgen /out/html /usr/share/nginx/html

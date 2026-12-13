@@ -5,7 +5,7 @@ Migrates a Rocky Linux 9 / RHEL 9 bare-metal NGINX load balancer to **naati** us
 ## The Drop-In `.rpm` Swap
 
 ```sh
-VER="0.1.11"
+VER="0.1.12"
 ARCH="x86_64"   # or aarch64
 
 curl -fsSLO "https://github.com/malotho/naati/releases/download/v${VER}/naati-${VER}-1.${ARCH}.rpm"

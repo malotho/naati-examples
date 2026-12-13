@@ -9,9 +9,12 @@ Serves **TLS 1.3 + HTTP/2** on TCP `443` and **HTTP/3 (QUIC v1)** with Linux UDP
 In [`Dockerfile`](Dockerfile):
 
 ```diff
--FROM nginx:1.30-alpine   # omit brotli_static (or build ngx_brotli) on stock NGINX
-+FROM ghcr.io/malotho/naati:0.1.11
+# omit brotli_static (or build ngx_brotli) on stock NGINX
+-FROM nginx:1.30-alpine
++FROM ghcr.io/malotho/naati:0.1.12
 ```
+
+> **Note:** Stock `nginx:1.30-alpine` exits `1` at startup (`[emerg] unknown directive "brotli_static"`) unless `brotli_static on;` is removed from `default.conf` or `ngx_brotli` is compiled; **naati** ships `brotli_static` built in.
 
 ## Quickstart
 

@@ -4,7 +4,7 @@
 image:
   registry: ghcr.io
   repository: malotho/naati
-  tag: "0.1.11-unprivileged"
+  tag: "0.1.12-unprivileged"
 service:
   targetPort: 8080
 podSecurityContext:

@@ -9,9 +9,12 @@ Stock NGINX requires compiling the external `ngx_brotli` C module to use `brotli
 In [`Dockerfile`](Dockerfile):
 
 ```diff
--FROM nginx:alpine   # requires custom ngx_brotli build for brotli_static
-+FROM ghcr.io/malotho/naati:0.1.11
+# requires custom ngx_brotli build for brotli_static
+-FROM nginx:alpine
++FROM ghcr.io/malotho/naati:0.1.12
 ```
+
+> **Note:** Unlike reversible 1-line swaps, stock `nginx:alpine` fails to start with `[emerg] unknown directive "brotli_static"` unless `ngx_brotli` is compiled; **naati** ships `brotli_static` built in.
 
 ## Quickstart
 

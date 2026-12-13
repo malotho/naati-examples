@@ -1,3 +1,3 @@
-FROM ghcr.io/malotho/naati:0.1.11
+FROM ghcr.io/malotho/naati:0.1.12
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf

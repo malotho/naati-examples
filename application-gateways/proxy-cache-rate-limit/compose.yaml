@@ -4,7 +4,7 @@ services:
     command: ["-listen=:5678", "-text=hello-from-upstream-api"]
 
   gateway:
-    image: ghcr.io/malotho/naati:0.1.11
+    image: ghcr.io/malotho/naati:0.1.12
     depends_on:
       - api
     ports:

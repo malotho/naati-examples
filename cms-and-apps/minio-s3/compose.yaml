@@ -10,7 +10,7 @@ services:
       - minio-data:/data
 
   proxy:
-    image: ghcr.io/malotho/naati:0.1.11
+    image: ghcr.io/malotho/naati:0.1.12
     restart: unless-stopped
     depends_on:
       - minio

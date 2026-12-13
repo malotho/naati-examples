@@ -5,14 +5,14 @@ For **wildcard certificates (`*.example.com`)** or internal/firewalled servers w
 ## Setup on a Linux Server
 
 1. Install `naati` + `naati-nginx-compat` (see [`../../bare-metal-and-edge/ubuntu-deb-swap/`](../../bare-metal-and-edge/ubuntu-deb-swap/)).
-2. As `root` (so `acme.sh` can write `/etc/nginx/certs/example.com/` and execute `systemctl reload nginx` on renewal), issue and install a wildcard certificate with `acme.sh` (example using Cloudflare DNS API — see `acme.sh` docs for 150+ DNS providers):
+2. As `root` (so `acme.sh` can write `/etc/nginx/certs/example.com/` and execute `systemctl reload nginx` on renewal), issue and install a wildcard certificate with `acme.sh` (example using Cloudflare DNS API; see `acme.sh` docs for 150+ DNS providers):
 
 ```sh
 sudo -i
 mkdir -p /etc/nginx/certs/example.com
 
 export CF_Token="your-cloudflare-dns-api-token"
-acme.sh --issue --dns dns_cf -d example.com -d '*.example.com' --keylength ec-256
+acme.sh --issue --dns dns_cf -d example.com -d '*.example.com' --keylength ec-384
 
 acme.sh --install-cert -d example.com --ecc \
   --fullchain-file /etc/nginx/certs/example.com/fullchain.pem \

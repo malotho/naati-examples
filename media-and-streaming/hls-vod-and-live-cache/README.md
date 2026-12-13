@@ -14,7 +14,7 @@ In [`compose.yaml`](compose.yaml):
 ```diff
    edge:
 -    image: nginx:1.27-alpine
-+    image: ghcr.io/malotho/naati:0.1.11
++    image: ghcr.io/malotho/naati:0.1.12
 ```
 
 ## Run
@@ -37,6 +37,13 @@ curl -sSI http://localhost:8080/live/seg000.ts | grep -iE 'HTTP/|x-cache-status'
 # 3. Sliced VOD byte-range request (206 Partial Content, MISS -> HIT)
 curl -sSI -H 'Range: bytes=0-65535' http://localhost:8080/vod/movie.mp4 | grep -iE 'HTTP/|content-range|x-cache-status'
 curl -sSI -H 'Range: bytes=0-65535' http://localhost:8080/vod/movie.mp4 | grep -iE 'HTTP/|content-range|x-cache-status'
+
+# 4. Mid-file range request across 1 MiB slices (~14-15 MB test fixture, MISS -> HIT)
+curl -sSI -H 'Range: bytes=5000000-5100000' http://localhost:8080/vod/movie.mp4 | grep -iE 'HTTP/|content-range|x-cache-status'
+curl -sSI -H 'Range: bytes=5000000-5100000' http://localhost:8080/vod/movie.mp4 | grep -iE 'HTTP/|content-range|x-cache-status'
+
+# Confirm origin only received 1 MiB slice requests (rather than full-file fetches)
+docker compose logs origin | grep movie.mp4
 ```
 
 ## Cleanup

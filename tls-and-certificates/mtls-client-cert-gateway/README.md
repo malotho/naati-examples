@@ -8,7 +8,7 @@ In [`Dockerfile`](Dockerfile):
 
 ```diff
 -FROM nginx:1.30-alpine
-+FROM ghcr.io/malotho/naati:0.1.11
++FROM ghcr.io/malotho/naati:0.1.12
 ```
 
 ## Quickstart
@@ -17,7 +17,7 @@ In [`Dockerfile`](Dockerfile):
 docker compose up -d --build
 ```
 
-Extract the build-time dev CA and client keypair from the container and test both unauthenticated and mTLS-authenticated requests (demo convenience only — in production, mount `ca.crt`/`server.crt`/`server.key` via secrets and never bake client private keys into server images):
+Extract the build-time dev CA and client keypair from the container and test both unauthenticated and mTLS-authenticated requests (demo convenience only; in production, mount `ca.crt`/`server.crt`/`server.key` via secrets and never bake client private keys into server images):
 
 ```sh
 docker compose exec gateway nginx -t

@@ -9,7 +9,7 @@ RUN apk add --no-cache openssl && mkdir -p /certs /conf && \
     printf 'server {\n    listen 443 ssl;\n    http2 on;\n    server_name %s;\n    ssl_certificate /etc/nginx/certs/site.crt;\n    ssl_certificate_key /etc/nginx/certs/site.key;\n    location / { default_type text/plain; return 200 "%s\\n"; }\n}\n' \
       "${SITE_NAME}" "${SITE_BODY}" > /conf/default.conf
 
-FROM ghcr.io/malotho/naati:0.1.11
+FROM ghcr.io/malotho/naati:0.1.12
 COPY --from=certgen /certs /etc/nginx/certs
 COPY --from=certgen /conf/default.conf /etc/nginx/conf.d/default.conf
 EXPOSE 443

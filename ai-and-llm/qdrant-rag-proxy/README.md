@@ -1,6 +1,6 @@
 # Qdrant Vector Database (RAG) REST + gRPC Proxy on naati
 
-Fronts **[Qdrant](https://qdrant.tech/)** — a popular vector search engine for **RAG (Retrieval-Augmented Generation)** and semantic search — with **naati** across both **HTTP REST (`:6333`)** and **HTTP/2 gRPC (`:6334`)**:
+Fronts **[Qdrant](https://qdrant.tech/)** (a popular vector search engine for **RAG (Retrieval-Augmented Generation)** and semantic search) with **naati** across both **HTTP REST (`:6333`)** and **HTTP/2 gRPC (`:6334`)**:
 
 - **Dual protocol proxying**: HTTP/1.1 keepalive pool to Qdrant's REST API (`:6333`) and native HTTP/2 `grpc_pass` to Qdrant's high-throughput gRPC port (`:6334`).
 - **Edge API-key gate**: enforces `api-key` header validation at the proxy layer (`401` JSON error without key) while leaving `/healthz` open for Kubernetes/load-balancer probes.
@@ -13,7 +13,7 @@ In [`compose.yaml`](compose.yaml):
 ```diff
    proxy:
 -    image: nginx:1.27-alpine
-+    image: ghcr.io/malotho/naati:0.1.11
++    image: ghcr.io/malotho/naati:0.1.12
 ```
 
 ## Run

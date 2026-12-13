@@ -2,7 +2,7 @@
 
 Adapted directly from Docker's official [docker/awesome-compose/nginx-nodejs-redis](https://github.com/docker/awesome-compose/tree/master/nginx-nodejs-redis) sample (CC0 1.0 Universal).
 
-This example keeps the upstream [`nginx/nginx.conf`](nginx/nginx.conf) **completely unchanged** — load-balancing HTTP traffic round-robin across two Node.js (`web1`, `web2`) containers backed by Redis.
+This example keeps the upstream [`nginx/nginx.conf`](nginx/nginx.conf) **completely unchanged**, load-balancing HTTP traffic round-robin across two Node.js (`web1`, `web2`) containers backed by Redis.
 
 ## The 1-Line Migration
 
@@ -10,7 +10,7 @@ In [`nginx/Dockerfile`](nginx/Dockerfile):
 
 ```diff
 -FROM nginx:1.30-alpine
-+FROM ghcr.io/malotho/naati:0.1.11
++FROM ghcr.io/malotho/naati:0.1.12
  RUN rm /etc/nginx/conf.d/default.conf
  COPY nginx.conf /etc/nginx/conf.d/default.conf
 ```

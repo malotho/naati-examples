@@ -14,7 +14,7 @@ services:
         SITE_BODY: "hello from TLS backend BETA (end-to-end encrypted)"
 
   sni-router:
-    image: ghcr.io/malotho/naati:0.1.11
+    image: ghcr.io/malotho/naati:0.1.12
     depends_on:
       - alpha
       - beta

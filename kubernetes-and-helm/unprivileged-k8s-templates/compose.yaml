@@ -1,6 +1,6 @@
 services:
   edge:
-    image: ghcr.io/malotho/naati:0.1.11-unprivileged
+    image: ghcr.io/malotho/naati:0.1.12-unprivileged
     user: "101:101"
     cap_drop:
       - ALL

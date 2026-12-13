@@ -5,7 +5,7 @@ services:
       - qdrant_storage:/qdrant/storage
 
   proxy:
-    image: ghcr.io/malotho/naati:0.1.11
+    image: ghcr.io/malotho/naati:0.1.12
     depends_on:
       - qdrant
     ports:

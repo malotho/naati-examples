@@ -2,7 +2,7 @@
 
 Adapted directly from Docker's official [docker/awesome-compose/react-nginx](https://github.com/docker/awesome-compose/tree/master/react-nginx) sample (CC0 1.0 Universal).
 
-This example keeps the upstream [`.nginx/nginx.conf`](.nginx/nginx.conf) and `ENTRYPOINT ["nginx", "-g", "daemon off;"]` **completely unchanged** — building a production React bundle in a multi-stage `Dockerfile` and serving it with client-side SPA routing (`try_files $uri /index.html =404`).
+This example keeps the upstream [`.nginx/nginx.conf`](.nginx/nginx.conf) and `ENTRYPOINT ["nginx", "-g", "daemon off;"]` **completely unchanged**, building a production React bundle in a multi-stage `Dockerfile` and serving it with client-side SPA routing (`try_files $uri /index.html =404`).
 
 ## The 1-Line Migration
 
@@ -11,7 +11,7 @@ In [`Dockerfile`](Dockerfile):
 ```diff
  # 2. For Nginx setup
 -FROM nginx:alpine
-+FROM ghcr.io/malotho/naati:0.1.11
++FROM ghcr.io/malotho/naati:0.1.12
 ```
 
 ## Quickstart
